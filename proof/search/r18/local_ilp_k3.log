@@ -1,0 +1,5 @@
+kappa=3 T[R]=rotational  LP min J =    0.000   ILP status=0 min J = 9.999999999992582   (theorem: J >= 3)
+kappa=3 T[R]=QR_7        LP min J =    0.000   ILP status=0 min J = 5.999999999999986   (theorem: J >= 3)
+kappa=3 T[R]=random#0    LP min J =   -0.000   ILP status=0 min J = 5.999999999999872   (theorem: J >= 3)
+kappa=3 T[R]=random#1    LP min J =    0.000   ILP status=0 min J = 5.9999999999990195   (theorem: J >= 3)
+kappa=3 T[R]=random#2    LP min J =    0.000   ILP status=0 min J = 5.999999999998238   (theorem: J >= 3)

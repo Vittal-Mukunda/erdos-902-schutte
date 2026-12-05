@@ -1,0 +1,8 @@
+kappa=3 T[R]=rotational  vars=70 cons=35  J<=2 feasible? status=2 (INFEASIBLE, agrees with Theorem 1)
+kappa=3 T[R]=QR_7        vars=70 cons=35  J<=2 feasible? status=2 (INFEASIBLE, agrees with Theorem 1)
+kappa=3 T[R]=random#0    vars=70 cons=35  J<=2 feasible? status=2 (INFEASIBLE, agrees with Theorem 1)
+kappa=4 T[R]=rotational  vars=336 cons=84  J<=2 feasible? status=2 (INFEASIBLE, agrees with Theorem 1)
+kappa=4 T[R]=random#0    vars=336 cons=84  J<=2 feasible? status=2 (INFEASIBLE, agrees with Theorem 1)
+kappa=5 T[R]=rotational  vars=1419 cons=165  J<=2 feasible? status=1 (time limit / other)
+kappa=5 T[R]=QR_11       vars=1419 cons=165  J<=2 feasible? status=1 (time limit / other)
+kappa=5 T[R]=random#0    stopped by hand after the two kappa=5 time limits (no information expected at 240 s)
