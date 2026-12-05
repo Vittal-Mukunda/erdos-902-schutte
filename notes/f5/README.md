@@ -2,8 +2,9 @@
 
 Vittal Mukunda, 5 December 2026
 
-These notes are not in my manuscript. All proofs and computations here were produced and checked with Claude (an AI
-model). No human expert has reviewed them, so please treat them as unrefereed.
+These notes are not in my manuscript. All proofs and computations here were produced with Claude (an AI model).
+Theorems A and B were checked by a separate Claude run; Theorem C (Section 3) has not been checked yet. No human expert
+has reviewed any of them, so please treat them as unrefereed.
 
 **Notation.** T is a tournament on N players. D(X) is the set of players who beat every member of X. d⁻(v) is the
 number of players who beat v. **P_k** means every triple has at least k common winners. S_5 means every 5-set has a
@@ -57,19 +58,54 @@ p = (8k + 11)(4k + 5) · k(k + 1) / 6.
 But there are only (8k + 11)(4k + 5)(2k + 3)/3 cyclic triples, and 2p cannot be larger than that. This needs
 k² - k - 3 ≤ 0, which is false for k ≥ 3. At k = 14, p would be 262,605, but there are only 77,531 cyclic triples.
 
-## 3. What is missing for f(5) ≥ 124
+## 3. f(5) ≥ 124
 
 Your cross-level count shows that an S_5 tournament on at most 132 players has P_14 (a triple with 13 winners needs
 6 · C(13, 4) = 4290 ≤ (N - 16) · 35 + 195, so N ≥ 133). So an S_5 tournament on 123 players has P_14, and by
-Theorem B it is not doubly regular. Therefore f(5) ≥ 124 would follow from one more step:
+Theorem B it is not doubly regular. The missing step was:
 
-> Every tournament on 123 = 8k + 11 players with P_14 (or with full S_5) is doubly regular.
+> Every tournament on 123 = 8k + 11 players with P_14 is doubly regular.
 
-For k = 5 (51 players) this step is proved in Section 7 of my paper. There, every tight pair P has
-J(P) = sum over r in D(P) of (d⁻(r) - 25) at least 3, using a counting identity taken mod 4. A rank argument then
-shows the tournament is regular and every pair has exactly 12 common winners. This argument has not been written for
-k = 14, where the mod 4 step becomes mod 13. **This step is open.** Full S_5 also gives every 4-set at least 6
-common winners, which the k = 5 proof did not have, so it may help.
+For k = 5 (51 players) this is Section 7 of my paper. It is now proved for every k ≥ 3 (5 December 2026):
+
+**Theorem C.** If k ≥ 3, every tournament on 8k + 11 players with P_k is doubly regular. With Theorem B, no tournament
+on 8k + 11 players has P_k, so every tournament with P_k has at least 8k + 12 players. At k = 14:
+**f(5) ≥ 124**, and in fact every tournament on at most 123 players has a triple with at most 13 common winners.
+Only P_14 is used, not full S_5.
+
+**Proof outline.** Let P be a tight pair and R = D(P): 2k + 1 players, each beaten by exactly k others in R. For a
+player y outside P and R let q_y ≥ k be the number of players in R who beat y. For r in R write
+d⁻(r) = 4k + 5 + j_r, so j_r ≥ 0 (step 2 of Section 1), and let J be the sum of the j_r.
+
+1. *Pair bound (the rounding mod k - 1).* For u, v in R let c be the number of players in R who beat both, and E the
+   sum of q_y - k over the outside players y who beat both. Counting the triples {u, v, w} inside R with their winners
+   gives (k - 1) · |D({u, v})| = s + c + E + k(2k - 1), where s ≥ 0 is the total excess of these triples over k.
+   Since k(2k - 1) = (k - 1)(2k + 1) + 1, this forces |D({u, v})| ≥ 2k + 2, with equality only if c + E ≤ k - 2.
+2. *Pair-sum identity.* Counting the players who beat u and one more member of R gives, for every u in R,
+
+   sum over v of (|D({u, v})| - 2k - 2) + sum over outside y that beat u of (q_y - k) = k · j_u.
+
+   Every term is at least 0. So if j_u = 0, every pair {u, v} has exactly 2k + 2 common winners, and no outside
+   player with q_y > k beats u.
+3. *Every tight pair has J ≥ 3.* Suppose J ≤ 2. By step 2, an outside player with q_y > k beats only players with
+   j ≥ 1, so at most J members of R, and summing step 2 over u shows that all these players together beat at most
+   3J/2 members of R (counted with repetition). Outside players win (2k + 1)(3k + 5) + J games against R altogether. Taking this mod k + 1 forces J = 2,
+   every outside player with q_y > k to beat nobody in R, and every other outside player to have q_y = k. If one r has
+   j_r = 2, step 2 at r reads 0 = 2k. If two players s_1, s_2 have j = 1, step 2 gives |D({s_1, s_2})| = 3k + 2, so
+   by step 1 the triples through s_1 and s_2 have excess at least k² - k - 1, but all triples through s_1 together
+   have excess only k(k - 2). Both are impossible.
+4. *Doubly regular at 8k + 11 players*, as in the k = 5 proof. A player who loses only 4k + 3 games would give a tight
+   pair with J ≤ 2 (counting games from N⁻(v) to N⁺(v)). A player who loses exactly 4k + 4 games is ruled out by the
+   rank argument: the row sums there are k + 3 - J < k + 1. So the tournament is regular, a tight pair would have
+   J = 0, and counting shows every pair has exactly 2k + 2 common winners.
+
+At k = 5 this is a shorter proof of the step in my paper. At k = 14 the paper's route does not carry over: its first
+counting lemma has slack 77 there and forces nothing, so the rounding in step 1 is applied to all outside players at
+once instead. Full proof: `proof/F5_GE_124_2026-12-05.md`. Numerical checks (not used in the proof):
+`proof/search/r18/`.
+
+**Next case.** f(5) ≥ 125 would need 124 = 8k + 12 players at k = 14. This is the k = 14 analogue of the open
+52-player case for f(4), and it is open. Full S_5 (every 4-set has at least 6 common winners) has not been tried there.
 
 ## 4. Computer results on the upper bound side
 
@@ -85,5 +121,6 @@ These are computer searches, not proofs.
 
 ## 5. Status
 
-Theorems A and B were proved on 10 November 2026 and checked again on 12 November by a separate Claude run. The
+Theorems A and B were proved on 10 November 2026 and checked again on 12 November by a separate Claude run.
+Theorem C (and with it f(5) ≥ 124) was proved on 5 December 2026 and has not yet been checked by a separate run. The
 results in Section 4 come from our own search code, with an independent checker. Nothing here has been refereed.
